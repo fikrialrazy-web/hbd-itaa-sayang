@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sayang!</title>
+    <style>
+        body {
+            background: #fff0f3;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            color: #d63384;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .heart {
+            font-size: 50px;
+            animation: beat 1s infinite alternate;
+            display: inline-block;
+        }
+
+        @keyframes beat {
+            from { transform: scale(1); }
+            to { transform: scale(1.2); }
+        }
+
+        .photo-frame {
+            width: 100%;
+            height: 300px;
+            background: #eee;
+            margin: 20px 0;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 5px solid #ffb3c1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .message {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        button {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #c9184a;
+            transform: translateY(-3px);
+        }
+
+        #music-status {
+            font-size: 12px;
+            margin-top: 10px;
+            color: #aaa;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="heart">💖</div>
+    <h1>Selamat Ulang Tahun!</h1>
+    
+    <div class="photo-frame">
+        <img src="https://via.placeholder.com/400x300?text=Foto+Cantikmu+Disini" alt="Foto Pacar">
+    </div>
+
+    <div class="message">
+        <p>Hai Sayang, di hari yang spesial ini aku cuma mau bilang terima kasih sudah hadir di hidupku.</p>
+        <p>Semoga semua doa dan impianmu terkabul. Aku akan selalu ada buat dukung kamu.</p>
+        <p><strong>I Love You So Much! ❤️</strong></p>
+    </div>
+
+    <button onclick="playMusic()">Klik untuk Kejutan 🎵</button>
+    <p id="music-status"></p>
+
+    <audio id="myAudio" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+</div>
+
+<script>
+    function playMusic() {
+        var audio = document.getElementById("myAudio");
+        var status = document.getElementById("music-status");
+        
+        if (audio.paused) {
+            audio.play();
+            status.innerHTML = "Lagu sedang diputar... 🌸";
+            alert("Selamat ulang tahun ya! Semoga harimu indah!");
+        } else {
+            audio.pause();
+            status.innerHTML = "Lagu berhenti.";
+        }
+    }
+</script>
+
+</body>
+</html>
